@@ -1,4 +1,4 @@
-"""One-line pancake recipe entry for a make.fun bounty.
+"""Brown-Butter Towel-Stack Pancakes: one-line recipe entry.
 
 Writes the single recipe line to entry.txt in the output directory
 (MAKEFUN_OUTPUT_DIR, default /output).
@@ -15,6 +15,7 @@ RECIPE = (
 
 
 def main() -> None:
+    assert 1 <= len(RECIPE) <= 200 and "\n" not in RECIPE
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(RECIPE + "\n", encoding="utf-8")
